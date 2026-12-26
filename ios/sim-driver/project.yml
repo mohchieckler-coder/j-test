@@ -1,0 +1,39 @@
+name: SafariProbe
+options:
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Probe:
+    platform: iOS
+    type: application
+    sources: [Probe]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.safariprobe
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  ProbeUITests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [ProbeUITests]
+    dependencies:
+      - target: Probe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.safariprobe.uitests
+        TEST_TARGET_NAME: Probe
+schemes:
+  SafariProbe:
+    build:
+      targets:
+        Probe: all
+    test:
+      targets: [ProbeUITests]
+      language: en
+      region: US
+      captureScreenshotsAutomatically: false

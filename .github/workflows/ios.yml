@@ -1,0 +1,26 @@
+name: iOS Safari playback checks
+on:
+  push:
+    branches: [qa/ios-listening-5d6214d]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: ios
+      - name: Check playback with a generated signal in iPhone Simulator
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          python3 -u serve.py > "$RUNNER_TEMP/fixture.log" 2>&1 &
+          server=$!
+          trap 'cat "$RUNNER_TEMP/fixture.log"; kill "$server" || true' EXIT
+          bash sim-driver/run.sh
+          grep -q "Safari checks complete" "$RUNNER_TEMP/fixture.log"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/fixture.log")" -ge 10
+
