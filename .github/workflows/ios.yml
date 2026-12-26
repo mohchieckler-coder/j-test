@@ -6,8 +6,10 @@ permissions:
   contents: read
 jobs:
   safari:
-    runs-on: macos-26-intel
-    timeout-minutes: 16
+    runs-on: macos-15
+    timeout-minutes: 24
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:

@@ -20,7 +20,7 @@ for identifier, devices in json.load(sys.stdin)["devices"].items():
     if not match:
         continue
     version = tuple(map(int, match.group(1).split("-")))
-    if not 16 <= version[0] <= sdk:
+    if not 26 <= version[0] <= sdk:
         continue
     for device in devices:
         name = device["name"]
