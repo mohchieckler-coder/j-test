@@ -1,0 +1,24 @@
+/* H and I both say 15/16 on the printed page of this sitting.
+   Retain the original below the clarification and in the PDF. */
+.historical-v2-visual[data-visual-unit-id="155-LV-H"]::before {
+  content: "H 図　問題13・14（原題の「15・16」は誤植です）";
+  display: block;
+  margin-bottom: .7rem;
+  color: #164f47;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.historical-v2-visual:is(
+  [data-visual-unit-id="149-LV-D"], [data-visual-unit-id="150-LV-D"],
+  [data-visual-unit-id="161-LV-D"], [data-visual-unit-id="162-LV-D"]
+)::before {
+  content: "D 図　問題7・8（問題7の見出しは原題の前のページにあります）";
+  display: block;
+  margin-bottom: .7rem;
+  color: #164f47;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.6;
+}

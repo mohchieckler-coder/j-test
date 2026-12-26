@@ -1,0 +1,1 @@
+{"name": "J.TEST 航标", "short_name": "J.TEST 航标", "description": "面向 J.TEST 学习者的本地练习、模考与复盘工具", "start_url": "./", "display": "standalone", "background_color": "#f6f1e7", "theme_color": "#153e36", "icons": [{"src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
